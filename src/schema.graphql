@@ -1,0 +1,534 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Auth {
+  """JWT access token"""
+  accessToken: JWT!
+
+  """JWT refresh token"""
+  refreshToken: JWT!
+  user: User!
+}
+
+input ChangePasswordInput {
+  newPassword: String!
+  oldPassword: String!
+}
+
+input CreacteFactorInput {
+  average: Float
+  baseLineScore: Int
+  calformula: String!
+  introduction: String!
+  name: String!
+  remark: String!
+  scaleId: Int!
+  sd: Float
+  tranformula: String!
+  uuid: String!
+}
+
+input CreateDiagnosticInput {
+  condition: String
+  diagnosticInfo: String
+  isEnable: Boolean!
+  proposal: String
+  remark: String
+  scaleId: Int!
+  severity: String
+}
+
+type CreateScaleQuestionResponse {
+  message: String!
+  success: Boolean!
+}
+
+input CreateWarningInput {
+  isEnable: Boolean!
+  remark: String
+  scaleId: Int!
+  warningColor: String!
+  warningExpression: String!
+  warningResult: String!
+  warningType: Int!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Department {
+  createdAt: DateTime!
+  id: ID!
+  institutionCode: String!
+  name: String!
+  updatedAt: DateTime!
+  uuid: String!
+}
+
+input DiagnosticPaginationInput {
+  skip: Int!
+  take: Int!
+}
+
+input FindDiagnosticInput {
+  diagnosticInfo: String
+  scaleIds: [Int!]
+}
+
+input FindWarningInput {
+  scaleIds: [Int!]
+  warningResult: String
+}
+
+type GetAllScaleDiagnostic {
+  """Identifies the date and time when the object was created."""
+  createdAt: DateTime!
+  data: [ScaleDiagnostic!]!
+  id: ID!
+  total: Int
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+}
+
+type GetAllScaleQuestionReturnType {
+  """Identifies the date and time when the object was created."""
+  createdAt: DateTime!
+  data: [ScaleQuestionWithScale!]!
+  id: ID!
+  total: Int
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+}
+
+type GetAllScaleWarning {
+  """Identifies the date and time when the object was created."""
+  createdAt: DateTime!
+  data: [ScaleWarning!]!
+  id: ID!
+  total: Int
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+}
+
+input GetBaseInformationTableData {
+  currentPage: Int!
+  pageNumber: Int!
+  scaleName: String
+  scaleType: Int
+}
+
+input GetFactorListInput {
+  factorName: String!
+  page: Int!
+  scaleName: String!
+  scaleType: Int
+}
+
+"""
+A field whose value is a JSON Web Token (JWT): https://jwt.io/introduction.
+"""
+scalar JWT
+
+input LoginInput {
+  password: String!
+  username: String!
+}
+
+type Mutation {
+  addFactor(data: CreacteFactorInput!): ScaleFactor!
+  addScaleDiagnostic(data: CreateDiagnosticInput!): ScaleDiagnostic!
+  addScaleWarning(data: CreateWarningInput!): ScaleWarning!
+  changePassword(data: ChangePasswordInput!): User!
+  createScaleQuestion(data: ScaleQuestionInput!): CreateScaleQuestionResponse!
+  deleteDiagnostic(id: Int!): ScaleDiagnostic!
+  deleteFactor(data: String!): ScaleFactor!
+  deleteScaleQuestionById(id: Int!): ScaleQuestion!
+  deleteWarning(id: Int!): ScaleWarning!
+  login(data: LoginInput!): Auth!
+  refreshToken(token: JWT!): Token!
+  signup(data: SignupInput!): Auth!
+  submitBaseInformation(data: SubmitBaseInformation!): Scale!
+  updateDiagnostic(data: UpdateDiagnosticInput!, id: Int!): ScaleDiagnostic!
+  updateScaleQuestion(data: ScaleQuestionUpdateInput!, id: Int!): UpdateScaleQuestionResponse!
+  updateUser(data: UpdateUserInput!): User!
+  updateWarning(data: UpdateWarningInput!, id: Int!): ScaleWarning!
+}
+
+input PaginationArgs {
+  page: Int! = 0
+  take: Int! = 10
+}
+
+input PaginationInput {
+  skip: Int!
+  take: Int!
+}
+
+type Query {
+  departments: [Department!]!
+  getAllScaleTypeAndName: ScaleTypeReturnType!
+  getAllSclaeQuestion(data: QuestionQueryInput, pagination: PaginationArgs!): GetAllScaleQuestionReturnType!
+  getBaseInformationTableData(data: GetBaseInformationTableData!): [Scale!]!
+  getFactor(data: String!): ScaleFactor!
+  getFactorList(data: GetFactorListInput!): [ScaleFactor!]!
+  getFactorNumber(data: GetFactorListInput!): Int!
+  getFactorScaleType(data: String!): Int!
+  getScaleByType(scaleTypeId: Int!): ScaleReturnType!
+  getScaleDetail(data: Int!): Scale!
+  getScaleIdByName(data: QueryScaleIdByNameInput!): QueryScaleIdByNameReturnType!
+  getScaleName: [Scale!]!
+  getScaleType: [ScaleType!]!
+  getScaleTypes: [ScaleType!]!
+  hello(name: String!): String!
+  helloWorld: String!
+  me: User!
+  scaleDiagnostics(data: FindDiagnosticInput!, pagination: DiagnosticPaginationInput!): GetAllScaleDiagnostic!
+  scaleTypes: [ScaleType!]!
+  scaleWarnings(data: FindWarningInput!, pagination: PaginationInput!): GetAllScaleWarning!
+  scales: [Scale!]!
+  totalCount(data: GetBaseInformationTableData!): Int!
+}
+
+input QueryScaleIdByNameInput {
+  scaleName: String!
+  scaleTypeId: Int!
+}
+
+type QueryScaleIdByNameReturnType {
+  data: [Scale!]!
+}
+
+input QuestionQueryInput {
+  questionName: String
+  scaleName: String
+  scaleTypeId: Int
+}
+
+"""User role"""
+enum Role {
+  ADMIN
+  DIRECTIOR
+  DOCTOR
+  USER
+}
+
+type Scale {
+  average: Float
+  averageSourceMethod: String
+  baselineScore: Int
+  calformula: String
+  createdAt: DateTime!
+  endAge: Int
+  id: ID!
+  instructions: String
+  introduction: String
+  isComprehensiveReport: Boolean
+  isEnable: Boolean
+  isFactor: Boolean
+  isSkip: Boolean
+  isTeam: Boolean
+  name: String!
+  rawSourceMethod: String
+  scacleCode: String
+  scaleContentImg: String
+  scaleCoverUrl: String
+  scaleInterpretationResult: String
+  scaleTimeKeeping: Boolean
+  scaleTimeLimit: Int
+  scaleTypeId: Int
+  sd: Float
+  skipRule: String
+  standardSourceMethod: String
+  startAge: Int
+  teamIntroduction: String
+  tranformula: String
+  tranformulakey: String
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+  uuid: String!
+  warnGender: Int
+}
+
+type ScaleDiagnostic {
+  condition: String
+  createdAt: DateTime!
+  diagnosticInfo: String
+  id: ID!
+  isEnable: Boolean!
+  proposal: String
+  remark: String
+  scaleId: Int!
+  severity: String
+  updatedAt: DateTime!
+  uuid: String!
+}
+
+type ScaleFactor {
+  average: Float
+  baseLineScore: Int
+  calformula: String
+
+  """Identifies the date and time when the object was created."""
+  createdAt: DateTime!
+  id: ID!
+  introduction: String
+  name: String!
+  remark: String
+  scaleId: Int!
+  sd: Float
+  tranformula: String
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+  uuid: String!
+}
+
+type ScaleQuestion {
+  answerGroupCode: String
+
+  """Identifies the date and time when the object was created."""
+  createdAt: DateTime!
+  id: Int!
+  isMultiSelect: Int!
+  name: String
+  questionCode: String
+  questionImg: String
+  remark: String
+  scale: Scale
+  timeLimit: Int
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+}
+
+input ScaleQuestionInput {
+  answerGroupCode: String
+  isMultiSelect: Int!
+  name: String!
+  questionCode: String
+  questionImg: String
+  remark: String
+  scaleName: String!
+  scaleTypeId: Int!
+  timeLimit: Int
+}
+
+input ScaleQuestionUpdateInput {
+  answerGroupCode: String
+  createdAt: DateTime!
+  id: Int!
+  isMultiSelect: Int
+  name: String
+  questionCode: String
+  questionImg: String
+  remark: String
+  scaleName: String!
+  scaleTypeId: Int!
+  timeLimit: Int
+}
+
+type ScaleQuestionWithScale {
+  answerGroupCode: String
+
+  """Identifies the date and time when the object was created."""
+  createdAt: DateTime!
+  id: Int!
+  isMultiSelect: Int!
+  name: String
+  questionCode: String
+  questionImg: String
+  remark: String
+  scale: ScaleWithType!
+  timeLimit: Int
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+}
+
+type ScaleReturnType {
+  data: [Scale!]!
+}
+
+type ScaleType {
+  """Identifies the date and time when the object was created."""
+  createdAt: DateTime!
+  id: ID!
+  name: String!
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+  uuid: String!
+}
+
+type ScaleTypeReturnType {
+  data: [ScaleType!]!
+}
+
+type ScaleWarning {
+  createdAt: DateTime!
+  id: ID!
+  isEnable: Boolean!
+  remark: String
+  scaleId: Int!
+  updatedAt: DateTime!
+  uuid: String!
+  warningColor: String!
+  warningExpression: String!
+  warningResult: String!
+  warningType: Int!
+}
+
+type ScaleWithType {
+  average: Float
+  averageSourceMethod: String
+  baselineScore: Int
+  calformula: String
+
+  """Identifies the date and time when the object was created."""
+  createdAt: DateTime!
+  id: ID!
+  instructions: String
+  introduction: String
+  name: String!
+  rawSourceMethod: String
+  scacleCode: String
+  scaleInterpretationResult: String
+  scaleTimeKeeping: Boolean
+  scaleTimeLimit: Int
+  scaleType: ScaleType!
+  scaleTypeId: Int!
+  sd: Int
+  standardSourceMethod: String
+  tranformula: String
+  tranformulakey: String
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+}
+
+input SignupInput {
+  departmentId: Int
+  password: String!
+  username: String!
+}
+
+input SubmitBaseInformation {
+  average: Float
+  averageSourceMethod: String
+  baselineScore: Int
+  calformula: String
+  endAge: Int
+  id: Int
+  instructions: String
+  introduction: String
+  isComprehensiveReport: Boolean!
+  isEnable: Boolean!
+  isFactor: Boolean!
+  isSkip: Boolean!
+  isTeam: Boolean!
+  name: String!
+  rawSourceMethod: String
+  scacleCode: String
+  scaleContentImg: String
+  scaleCoverUrl: String
+  scaleInterpretationResult: String
+  scaleTimeKeeping: Boolean
+  scaleTimeLimit: Int
+  scaleTypeId: Int!
+  sd: Float
+  skipRule: String
+  standardSourceMethod: String
+  startAge: Int
+  teamIntroduction: String
+  tranformula: String
+  tranformulakey: String
+  warnGender: Int!
+}
+
+type Token {
+  """JWT access token"""
+  accessToken: JWT!
+
+  """JWT refresh token"""
+  refreshToken: JWT!
+}
+
+input UpdateDiagnosticInput {
+  condition: String
+  diagnosticInfo: String
+  isEnable: Boolean!
+  proposal: String
+  remark: String
+  scaleId: Int!
+  severity: String
+}
+
+type UpdateScaleQuestionResponse {
+  id: Int!
+  message: String!
+  success: Boolean!
+}
+
+input UpdateUserInput {
+  address: String
+  age: Int
+  email: String
+  gender: Int
+  introduction: String
+  isAdmin: Boolean
+  isEnable: Boolean
+  job_number: Int
+  marital: Int
+  nationality: String
+  qualification: String
+  realname: String
+  role: Role
+  telephone: String
+  working_year: Int
+}
+
+input UpdateWarningInput {
+  isEnable: Boolean!
+  remark: String
+  scaleId: Int!
+  warningColor: String!
+  warningExpression: String!
+  warningResult: String!
+  warningType: Int!
+}
+
+type User {
+  address: String
+  age: Int
+
+  """Identifies the date and time when the object was created."""
+  createdAt: DateTime!
+  email: String
+  firstname: String
+  gender: Int
+  id: ID!
+  introduction: String
+  isAdmin: Boolean
+  isEnable: Boolean
+  job_number: Int
+  lastname: String
+  marital: Int
+  nationality: String
+  qualification: String
+  realname: String!
+  role: Role!
+  telephone: String
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+  username: String!
+  uuid: String!
+  working_year: Int
+}
