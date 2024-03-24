@@ -12,7 +12,6 @@ import { Scale } from './models/scale.model';
 import { ScaleService } from './scale.service';
 
 @Resolver(() => Scale)
-// @UseGuards(GqlAuthGuard)
 export class ScaleResolver {
   constructor(
     private scaleService: ScaleService,
