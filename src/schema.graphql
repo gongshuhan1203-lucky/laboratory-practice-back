@@ -2,6 +2,15 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+input AddUserInput {
+  age: Int
+  gender: Int
+  isEnable: Boolean
+  password: String!
+  realname: String!
+  username: String!
+}
+
 type Auth {
   """JWT access token"""
   accessToken: JWT!
@@ -14,6 +23,14 @@ type Auth {
 input ChangePasswordInput {
   newPassword: String!
   oldPassword: String!
+}
+
+input ChangeUserInput {
+  age: Int
+  gender: Int
+  isEnable: Boolean
+  realname: String
+  username: String!
 }
 
 """
@@ -32,7 +49,10 @@ input LoginInput {
 }
 
 type Mutation {
+  addUser(data: AddUserInput!): User!
   changePassword(data: ChangePasswordInput!): User!
+  changeUser(changeUserInput: ChangeUserInput!): User!
+  deleteUser(username: String!): Boolean!
   login(data: LoginInput!): Auth!
   refreshToken(token: JWT!): Token!
   signup(data: SignupInput!): Auth!
@@ -40,9 +60,11 @@ type Mutation {
 }
 
 type Query {
+  getAllUserInfo: [User!]!
   hello(name: String!): String!
   helloWorld: String!
   me: User!
+  searchUsers(age: Int, gender: Int, page: Int!, pageSize: Int!, realname: String, username: String): SearchRes!
 }
 
 """User role"""
@@ -51,6 +73,11 @@ enum Role {
   DIRECTIOR
   DOCTOR
   USER
+}
+
+type SearchRes {
+  total: Int!
+  users: [User!]!
 }
 
 input SignupInput {
